@@ -5,7 +5,7 @@
 
 using namespace std;
 
-// 1. Structure to store appliance details (Peak & Off-Peak separated)
+// 1. Structure to store appliance details (Peak & Off-Peak separated) Added by irfan
 struct Appliance {
     string name;
     double wattage;        // Power in Watts
@@ -13,12 +13,12 @@ struct Appliance {
     double offPeakHours;   // Hours used during Off-Peak Hours
 };
 
-// Function Prototypes (Using Pointers and Arrays)
+// Function Prototypes (Using Pointers and Arrays) Added by irfan
 void inputAppliances(Appliance* list, int count);
 void analyzeLoad(Appliance* list, int count, double normalRate, double peakRate);
 void saveReportToFile(Appliance* list, int count, double totalUnits, double totalCost, string peakAppliance);
 
-int main() 
+int main() // Added by Fawad
 {
     int numAppliances;
     // Pakistan (IESCO/WAPDA) approximate tariff rates in PKR
@@ -52,7 +52,7 @@ int main()
     return 0;
 }
 
-// Function to take user input using Pointer arithmetic
+// Function to take user input using Pointer arithmetic. Added by Fawad
 void inputAppliances(Appliance* list, int count) {
     for (int i = 0; i < count; i++) {
         cout << "\n--- Appliance #" << (i + 1) << " ---\n";
