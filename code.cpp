@@ -70,3 +70,78 @@ void inputAppliances(Appliance* list, int count) {
         cin >> (list + i)->offPeakHours;
     }
 }
+// Function to calculate units, cost, spikes, and give suggestions
+void analyzeLoad(Appliance* list, int count, double normalRate, double peakRate) {
+    double totalDailyPeakUnits = 0.0;
+    double totalDailyOffPeakUnits = 0.0;
+    double totalDailyPeakCost = 0.0;
+    double totalDailyOffPeakCost = 0.0;
+
+    double maxUnits = -1.0;
+    string highestConsumer = "None";
+
+    cout << "\n========================================================================\n";
+    cout << "                      ENERGY CONSUMPTION REPORT                         \n";
+    cout << "========================================================================\n";
+    cout << left << setw(15) << "Appliance" 
+         << setw(14) << "Peak (kWh)" 
+         << setw(16) << "Off-Peak (kWh)" 
+         << setw(14) << "Total Units" 
+         << "Cost/Day\n";
+    cout << "------------------------------------------------------------------------\n";
+
+    for (int i = 0; i < count; i++) {
+        // Formula: kWh (Units) = (Watts * Hours) / 1000
+        double peakUnits = ((list + i)->wattage * (list + i)->peakHours) / 1000.0;
+        double offPeakUnits = ((list + i)->wattage * (list + i)->offPeakHours) / 1000.0;
+        double applianceTotalUnits = peakUnits + offPeakUnits;
+
+        double peakCost = peakUnits * peakRate;
+        double offPeakCost = offPeakUnits * normalRate;
+        double applianceTotalCost = peakCost + offPeakCost;
+
+        totalDailyPeakUnits += peakUnits;
+        totalDailyOffPeakUnits += offPeakUnits;
+        totalDailyPeakCost += peakCost;
+        totalDailyOffPeakCost += offPeakCost;
+
+        // Finding high-consumption spike
+        if (applianceTotalUnits > maxUnits) {
+            maxUnits = applianceTotalUnits;
+            highestConsumer = (list + i)->name;
+        }
+
+        cout << left << setw(15) << (list + i)->name
+             << setw(14) << fixed << setprecision(2) << peakUnits
+             << setw(16) << offPeakUnits
+             << setw(14) << applianceTotalUnits
+             << "Rs. " << applianceTotalCost << "\n";
+    }
+
+    double totalDailyUnits = totalDailyPeakUnits + totalDailyOffPeakUnits;
+    double totalDailyCost = totalDailyPeakCost + totalDailyOffPeakCost;
+
+    double monthlyUnits = totalDailyUnits * 30;
+    double monthlyCost = totalDailyCost * 30;
+
+    cout << "------------------------------------------------------------------------\n";
+    cout << "Daily Peak Units         : " << totalDailyPeakUnits << " kWh (Rs. " << totalDailyPeakCost << ")\n";
+    cout << "Daily Off-Peak Units     : " << totalDailyOffPeakUnits << " kWh (Rs. " << totalDailyOffPeakCost << ")\n";
+    cout << "Total Daily Consumption  : " << totalDailyUnits << " kWh (Units)\n";
+    cout << "Estimated Monthly Units  : " << monthlyUnits << " kWh (Units)\n";
+    cout << "Estimated Monthly Bill   : Rs. " << monthlyCost << "\n";
+    cout << "Highest Load Spike       : " << highestConsumer << " (" << maxUnits << " units/day)\n";
+
+    // Smart Cost-Saving Recommendations
+    cout << "\n--- SMART COST-SAVING SUGGESTIONS ---\n";
+    bool anyPeak = false;
+    for (int i = 0; i < count; i++) {
+        if ((list + i)->peakHours > 0 && (list + i)->wattage >= 1000) {
+            cout << "* ALERT: Shift '" << (list + i)->name << "' (" << (list + i)->wattage 
+                 << "W, used " << (list + i)->peakHours << "h in peak) to Off-Peak hours to save up to 25% on its cost!\n";
+            anyPeak = true;
+        }
+    }
+    if (!anyPeak) {
+        cout << "* Great job! No heavy appliances are running during peak hours.\n";
+    }
