@@ -57,7 +57,7 @@ void inputAppliances(Appliance* list, int count) {
     for (int i = 0; i < count; i++) {
         cout << "\n--- Appliance #" << (i + 1) << " ---\n";
         cout << "Enter Appliance Name (e.g., AC, Fridge, Fan): ";
-        cin.ignore();
+        cin >> ws;
         getline(cin, (list + i)->name);
 
         cout << "Enter Power Rating (in Watts): ";
