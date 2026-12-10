@@ -145,3 +145,24 @@ void analyzeLoad(Appliance* list, int count, double normalRate, double peakRate)
     if (!anyPeak) {
         cout << "* Great job! No heavy appliances are running during peak hours.\n";
     }
+    // Extra Credit: Save log to file
+    saveReportToFile(list, count, monthlyUnits, monthlyCost, highestConsumer);
+}
+
+// 4. File Handling for Extra Credit
+void saveReportToFile(Appliance* list, int count, double monthlyUnits, double monthlyCost, string peakAppliance) {
+    ofstream outFile("energy_report.txt", ios::app); // Append mode to keep history
+    if (outFile.is_open()) {
+        outFile << "=== HOUSEHOLD ENERGY LOG ===\n";
+        outFile << "Total Appliances Analyzed: " << count << "\n";
+        outFile << "Estimated Monthly Units: " << fixed << setprecision(2) << monthlyUnits << " kWh\n";
+        outFile << "Estimated Monthly Bill: Rs. " << monthlyCost << "\n";
+        outFile << "Highest Spike Appliance: " << peakAppliance << "\n";
+        outFile << "-----------------------------\n\n";
+        outFile.close();
+        cout << "\n[SUCCESS] Report saved to 'energy_report.txt' for historical tracking.\n";
+    } else {
+        cout << "\n[ERROR] Could not open file to save report.\n";
+    }
+}
+
